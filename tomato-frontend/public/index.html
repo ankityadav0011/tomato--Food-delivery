@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tomato Live</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Tomato Live</h1>
+    <p>Place an order and follow it from kitchen to door.</p>
+    <button id="start">Start demo</button>
+  </header>
+  <div id="message" role="status"></div>
+
+  <main id="panels" hidden>
+    <section>
+      <h2>1. Customer</h2>
+      <label>Dish
+        <select id="dish">
+          <option>Biryani</option><option>Paneer Roll</option><option>Masala Dosa</option>
+        </select>
+      </label>
+      <label>Quantity <input id="qty" type="number" value="1" min="1" max="10"></label>
+      <button id="place">Place order</button>
+      <button id="pay" disabled>Pay</button>
+      <button id="cancel" class="plain" disabled>Cancel order</button>
+      <hr>
+      <label>Ask support <input id="question" value="Where is my order?"></label>
+      <button id="ask" disabled>Ask</button>
+      <p id="answer"></p>
+    </section>
+
+    <section>
+      <h2>2. Restaurant</h2>
+      <p>Accept the order after payment, then mark the food ready.</p>
+      <button id="accept-order" disabled>Accept order</button>
+      <button id="ready" disabled>Food is ready</button>
+    </section>
+
+    <section>
+      <h2>3. Rider</h2>
+      <p id="offer">No offer yet.</p>
+      <button id="accept-offer" disabled>Accept offer</button>
+      <button id="picked" disabled>Picked up</button>
+      <button id="delivered" disabled>Delivered</button>
+    </section>
+  </main>
+
+  <div id="tracking" hidden>
+    <div class="summary">
+      <ol id="steps"></ol>
+      <p id="facts">No order yet.</p>
+    </div>
+    <div id="map"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

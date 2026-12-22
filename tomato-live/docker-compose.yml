@@ -1,0 +1,27 @@
+services:
+  mongo:
+    image: mongo:8
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports: ["27017:27017"]
+    healthcheck:
+      # Also initiates the single-node replica set (required for transactions).
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status().ok } catch (e) { rs.initiate({_id:'rs0', members:[{_id:0, host:'localhost:27017'}]}).ok }"]
+      interval: 5s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--maxmemory-policy", "noeviction"]
+    ports: ["6379:6379"]
+  api:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      MONGO_URL: mongodb://mongo:27017/tomato?directConnection=true
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: local-docker-secret
+      ENABLE_EVAL_HOOKS: "true"
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: change-me-please
+    depends_on:
+      mongo: { condition: service_healthy }
+      redis: { condition: service_started }
