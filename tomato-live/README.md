@@ -2,8 +2,9 @@
 
 Order dispatch and live tracking backend. Node.js, Express, MongoDB, Redis, BullMQ, SSE.
 
-- **Live API:** https://tomato-food-delivery-4vfu.onrender.com
+- **Live Backend API:** https://tomato-food-delivery-4vfu.onrender.com
 - **API docs:** https://tomato-food-delivery-4vfu.onrender.com/docs
+- **Live Frontend URL:** https://tomato-food-delivery-1-7xt2.onrender.com/
 - **Demo frontend:** in [`frontend/`](frontend/)
 
 ## Architecture
