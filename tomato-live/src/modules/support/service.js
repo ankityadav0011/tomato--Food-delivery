@@ -20,8 +20,12 @@ const ALLOWED = {
   DELIVERED: ['PLACED', 'ACCEPTED', 'READY', 'PICKED_UP', 'DELIVERED'],
   CANCELLED: ['PLACED', 'CANCELLED'],
 };
-const isGrounded = (text, status) =>
-  Object.entries(CLAIMS).every(([claim, pattern]) => ALLOWED[status].includes(claim) || !pattern.test(text));
+// "not accepted yet" or "will be delivered" do not claim that it already happened.
+const NOT_A_CLAIM = /(\bnot( yet)?( been)?|n't( yet)?( been)?|\bwill be)\s+(accepted|ready|picked[ _-]?up|delivered|cancel+ed|on (its|the) way|out for delivery)/gi;
+const isGrounded = (text, status) => {
+  const claims = text.replace(NOT_A_CLAIM, '');
+  return Object.entries(CLAIMS).every(([claim, pattern]) => ALLOWED[status].includes(claim) || !pattern.test(claims));
+};
 
 function templateAnswer(f) {
   const eta = f.eta_minutes > 0 ? ` Estimated arrival in about ${f.eta_minutes} minutes.` : '';
@@ -48,6 +52,8 @@ async function ask(customerId, question, orderId) {
       // Use the AI text only if it called a tool and claims nothing false about the status.
       if (reply.text && reply.toolCalls.length && isGrounded(reply.text, facts.status)) {
         [answer, source, toolCalls] = [reply.text, 'llm', reply.toolCalls];
+      } else {
+        console.warn('AI reply not used:', reply.toolCalls.length ? reply.text || '(empty)' : 'no tool was called');
       }
     } catch (err) {
       console.warn('AI unavailable, using template:', err.message);
